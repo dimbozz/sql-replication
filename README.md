@@ -2,22 +2,28 @@
 
 ---
 
-### Решение 1
+### Задание 1
 
 На лекции рассматривались режимы репликации master-slave, master-master, опишите их различия.
 
-![скриншот-1](https://github.com/dimbozz/ddl-dml-hw/blob/main/img/img_7.png)
+В master-slave: односторонний поток данных -  от master к slave, запись только на master
+"+" - отстутствуют конфликты записи
+"-" - возможна задержка репликации между master и slave
+
+В master-master: двухсторонний поток данных, запись возможна на любой master
+"+" - Обеспечение отказоустойчивости с возможностью записи на любом сервере, балансировка нагрузки на запись
+"-" - Конфликты при одновременном изменении одних и тех же данных на разных мастерах
 
 ---
 
-### Решение 2
+### Задание 2
 
 Выполните конфигурацию master-slave репликации, примером можно пользоваться из лекции.
 
-```sql
-SELECT TABLE_NAME, COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'sakila' AND COLUMN_KEY = 'PRI' ORDER BY TABLE_NAME;
-```
-![скриншот-5](https://github.com/dimbozz/ddl-dml-hw/blob/main/img/img_5.png)
+![binary_log_status](https://github.com/dimbozz/sql-replication/blob/main/img/binary_log_status.png)
+![configuration_slave](https://github.com/dimbozz/sql-replication/blob/main/img/configuration_slave.png)
+![replica_status](https://github.com/dimbozz/sql-replication/blob/main/img/replica_status.png)
+![show_db_slave](https://github.com/dimbozz/sql-replication/blob/main/img/show_db_slave.png)
 
 ---
 
